@@ -1,4 +1,4 @@
-<untrusted-document-b337717c190f><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<untrusted-document-a9c30a2191bb><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Panel Flotación FRA</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -205,9 +205,15 @@
   .mapa-order-card .texto{font-size:12px;color:var(--ink);line-height:1.4;margin-bottom:2px;}
   .mapa-order-card .descripcion{font-size:10.5px;color:var(--muted);line-height:1.4;margin-bottom:4px;font-style:italic;}
   .mapa-order-card .fecha{font-size:10.5px;color:var(--muted);}
-  .mapa-order-card .mat-alert{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;margin:2px 0 5px;display:inline-flex;align-items:center;gap:4px;}
+  .mapa-order-card .mat-alert{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;margin:2px 0 5px;display:block;cursor:default;}
   .mapa-order-card .mat-alert.warning{background:var(--warning-soft);color:var(--warning);}
   .mapa-order-card .mat-alert.danger{background:var(--danger-soft);color:var(--danger);}
+  .mapa-order-card .mat-alert summary{display:flex;align-items:center;gap:4px;list-style:none;cursor:pointer;}
+  .mapa-order-card .mat-alert summary::-webkit-details-marker{display:none;}
+  .mapa-order-card .mat-alert summary::marker{content:"";}
+  .mapa-order-card .mat-alert summary::after{content:"▸ detalle";margin-left:auto;font-weight:400;font-size:9.5px;opacity:.75;white-space:nowrap;}
+  .mapa-order-card .mat-alert[open] summary::after{content:"▾ ocultar";}
+  .mapa-order-card .mat-alert .mat-detail{margin-top:5px;font-weight:400;font-size:10.5px;line-height:1.5;opacity:.92;}
   .mapa-flotaciones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
   .mapa-flotacion-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;}
   .mapa-flotaciones .mapa-flotacion-card:nth-child(1){border-top-color:var(--accent);}
@@ -634,10 +640,11 @@ function reservaAlertHtml(ordenAviso){
   const items = RESERVAS_SIN_STOCK[ordenAviso];
   if(!items || !items.length) return null;
   const sev = items.some(it => reservaSeverity(it.estado) === "danger") ? "danger" : "warning";
-  const lines = items.map(it => `${it.material} (faltan ${it.cantDif}${it.umb ? " "+it.umb : ""} — ${it.estadoLabel})`);
-  const shown = lines.slice(0,2).join("; ");
-  const extra = lines.length > 2 ? ` y ${lines.length-2} más` : "";
-  return `<div class="mat-alert ${sev}">⚠ Sin stock en bodega — ${shown}${extra}</div>`;
+  const names = [...new Set(items.map(it => it.material))];
+  const shownNames = names.slice(0,2).join("; ");
+  const extraNames = names.length > 2 ? ` y ${names.length-2} más` : "";
+  const detailLines = items.map(it => `${it.material} (faltan ${it.cantDif}${it.umb ? " "+it.umb : ""} — ${it.estadoLabel})`);
+  return `<details class="mat-alert ${sev}"><summary>⚠ Revisar componente — ${shownNames}${extraNames}</summary><div class="mat-detail">${detailLines.join("<br>")}</div></details>`;
 }
 function matAlert(estatusMaterial, estado, ordenAviso){
   if(!MAT_ALERT_ESTADOS.has(estado)) return "";
@@ -996,4 +1003,4 @@ if(window.matchMedia){
 }
 </script>
 
-</body></html></untrusted-document-b337717c190f>
+</body></html></untrusted-document-a9c30a2191bb>
