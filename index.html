@@ -1,4 +1,4 @@
-<untrusted-document-8f4aab984dfb><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<untrusted-document-f927cfebe6dc><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Panel Flotación FRA</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -20,6 +20,12 @@
     --warning-soft:rgba(156,106,0,.12);
     --good:#106470;
     --good-soft:rgba(16,100,112,.12);
+    --mapa-crit:#E0201C;
+    --mapa-crit-soft:rgba(224,32,28,.12);
+    --mapa-warn:#CC8400;
+    --mapa-warn-soft:rgba(204,132,0,.12);
+    --mapa-ok:#1E7D44;
+    --mapa-ok-soft:rgba(30,125,68,.12);
     --neutral-state:#5C6971;
     --neutral-soft:rgba(54,66,74,.08);
     --chart-estab:#0072B1;
@@ -43,6 +49,12 @@
       --warning-soft:rgba(244,170,0,.14);
       --good:#2FBBCD;
       --good-soft:rgba(47,187,205,.16);
+      --mapa-crit:#FF5A50;
+      --mapa-crit-soft:rgba(255,90,80,.16);
+      --mapa-warn:#F5A623;
+      --mapa-warn-soft:rgba(245,166,35,.16);
+      --mapa-ok:#3DBB6B;
+      --mapa-ok-soft:rgba(61,187,107,.16);
       --neutral-state:#B9C1C2;
       --neutral-soft:rgba(255,255,255,.08);
       --chart-estab:#2F8FD0;
@@ -66,6 +78,12 @@
     --warning-soft:rgba(244,170,0,.14);
     --good:#2FBBCD;
     --good-soft:rgba(47,187,205,.16);
+    --mapa-crit:#FF5A50;
+    --mapa-crit-soft:rgba(255,90,80,.16);
+    --mapa-warn:#F5A623;
+    --mapa-warn-soft:rgba(245,166,35,.16);
+    --mapa-ok:#3DBB6B;
+    --mapa-ok-soft:rgba(61,187,107,.16);
     --neutral-state:#B9C1C2;
     --neutral-soft:rgba(255,255,255,.08);
     --chart-estab:#2F8FD0;
@@ -378,11 +396,11 @@
       <div class="muted-cell" style="font-size:11.5px;">Clic en una Flotación o Línea para filtrar · clic en una celda para ver su detalle</div>
     </div>
     <div class="legend-row celda-legend">
-      <span><i class="dot" style="background:var(--good)"></i>0–2 pendientes</span>
-      <span><i class="dot" style="background:var(--warning)"></i>3–7 pendientes</span>
-      <span><i class="dot" style="background:var(--danger)"></i>8+ pendientes</span>
+      <span><i class="dot" style="background:var(--mapa-ok)"></i>0–2 pendientes</span>
+      <span><i class="dot" style="background:var(--mapa-warn)"></i>3–7 pendientes</span>
+      <span><i class="dot" style="background:var(--mapa-crit)"></i>8+ pendientes</span>
     </div>
-    <div class="muted-cell" style="font-size:10.5px;margin:-4px 0 6px;">⚠ Las alertas de material de cada orden se cruzan con exportes SAP (MB25/MB51/MB52/MM60/GEST_MAT), semana 50 (corte 08-12-2026)</div>
+    <div class="muted-cell" style="font-size:10.5px;margin:-4px 0 6px;">⚠ Las alertas de material de cada orden se cruzan con exportes SAP (MB25/MB51/MB52/MM60/GEST_MAT), semana 51 (corte 14-12-2026)</div>
     <div class="mapa-layout">
       <div class="mapa-detail" id="mapa-detail">
         <div class="mapa-detail-empty" id="mapa-detail-empty">Selecciona una celda del mapa para ver el detalle de sus órdenes.</div>
@@ -593,9 +611,9 @@ function pendientesCountFor(maquina, celdaNum){
   return filteredRows("celdaFoco").filter(r => r.maquina===maquina && r.celdaNum===celdaNum && r.estado==="Pendiente").length;
 }
 function semaforoColor(pendientes){
-  if(pendientes >= 8) return "var(--danger)";
-  if(pendientes >= 3) return "var(--warning)";
-  return "var(--good)";
+  if(pendientes >= 8) return "var(--mapa-crit)";
+  if(pendientes >= 3) return "var(--mapa-warn)";
+  return "var(--mapa-ok)";
 }
 
 function syncCeldaDetail(){
@@ -1003,4 +1021,4 @@ if(window.matchMedia){
 }
 </script>
 
-</body></html></untrusted-document-8f4aab984dfb>
+</body></html></untrusted-document-f927cfebe6dc>
